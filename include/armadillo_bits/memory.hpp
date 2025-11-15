@@ -15,8 +15,11 @@
 // limitations under the License.
 // ------------------------------------------------------------------------
 
-#if !defined(ARMA_ALIEN_MEM_ALLOC_FUNCTION) || !defined(ARMA_ALIEN_MEM_FREE_FUNCTION)
-#error "ALIEN ALLOCATION FUNCTIONS SHOULD BE DEFINED FIRST"
+// libKriging custom check: only enforce ALIEN allocator if explicitly requested
+#if defined(LIBKRIGING_REQUIRE_ALIEN_ALLOCATOR)
+  #if !defined(ARMA_ALIEN_MEM_ALLOC_FUNCTION) || !defined(ARMA_ALIEN_MEM_FREE_FUNCTION)
+    #error "ALIEN ALLOCATION FUNCTIONS SHOULD BE DEFINED FIRST"
+  #endif
 #endif
   
 
